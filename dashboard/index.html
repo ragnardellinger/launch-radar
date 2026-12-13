@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied launch value</title>
+<meta name="description" content="A radar for protocols that record no token yet: ranked by implied launch FDV derived from TVL, 7-day momentum, years run with no token, chain breadth and traded-token comparables, each with a concrete farm plan.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="radar" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="sweep"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span><span class="core"></span></div>
+    <div>
+      <h1>LAUNCH <em>RADAR</em></h1>
+      <p class="tag">Protocols that record no token yet, ranked by implied launch value — with a farm plan for every row.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="formula" aria-label="Valuation model">
+  <span class="f-label">Model</span>
+  <span class="f-eq"><b>Implied FDV</b> = TVL × <b>category multiple</b> <i>(median mcap/TVL of traded comps in this snapshot, ×2 fully diluted)</i> × <b>momentum</b> <i>(7-day TVL change)</i> × <b>endurance</b> <i>(years run, no token recorded)</i> × <b>breadth</b> <i>(chains)</i> × <b>scale</b> <i>(giant-TVL compression)</i></span>
+</section>
+
+<section class="stats" id="stats" aria-label="Board summary"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="ctl grow"><span>Search</span><input id="q" type="search" placeholder="Protocol, slug or category…" autocomplete="off"></label>
+  <label class="ctl"><span>Category</span><select id="cat"></select></label>
+  <label class="ctl"><span>Chain</span><select id="chain"></select></label>
+  <label class="ctl"><span>Tier</span><select id="tier"><option value="all">All tiers</option><option value="S">S · $250M+</option><option value="A">A · $75M+</option><option value="B">B · $20M+</option><option value="C">C · under $20M</option></select></label>
+  <label class="ctl"><span>Min TVL</span><select id="mintvl"><option value="0">Any TVL</option><option value="10000000">$10M+</option><option value="25000000">$25M+</option><option value="50000000">$50M+ (floor)</option><option value="100000000">$100M+</option><option value="250000000">$250M+</option></select></label>
+  <label class="ctl toggle"><span>Watchlist only</span><button id="watch" type="button" aria-pressed="false">40 floor protocols</button></label>
+  <label class="ctl"><span>Sort</span><select id="sort">
+    <option value="implied">Implied value</option><option value="heat">Heat — farm first</option>
+    <option value="tvl">TVL</option><option value="change">7-day change</option>
+    <option value="age">Years, no token</option><option value="multiple">× TVL multiple</option>
+    <option value="confidence">Confidence</option>
+  </select></label>
+  <button id="reset" type="button" class="reset">Reset</button>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main class="board-wrap">
+  <table class="board" id="board">
+    <thead><tr>
+      <th data-sort="implied" class="num sortable">#</th>
+      <th>Protocol</th>
+      <th>Chains</th>
+      <th data-sort="tvl" class="num sortable">TVL</th>
+      <th data-sort="change" class="num sortable">7-day</th>
+      <th data-sort="age" class="num sortable">No token for</th>
+      <th data-sort="implied" class="num sortable">Implied FDV</th>
+      <th data-sort="multiple" class="num sortable">×TVL</th>
+      <th data-sort="heat" class="sortable">Heat</th>
+      <th data-sort="confidence" class="num sortable">Conf.</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches those filters. <button type="button" id="empty-reset">Clear filters</button></p>
+</main>
+
+<section class="panel" id="comps" aria-label="Traded comparables"></section>
+<section class="panel" id="method" aria-label="Methodology"></section>
+
+<footer>
+  <p><b>How to read this board.</b> “Records no token” means the snapshot's DefiLlama record carries no token — not proof none exists. Implied FDV is this radar's own claim about what a launch could be worth if the protocol's record stayed as it is; it does not predict whether or when a token is issued. Farm plans are research checklists with budgeted cost and time, not financial advice: capital at risk, smart-contract risk, and a launch may never come.</p>
+  <p class="fine" id="foot-meta"></p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden></aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
